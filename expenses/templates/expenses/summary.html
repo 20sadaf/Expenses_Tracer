@@ -1,0 +1,79 @@
+{% extends 'expenses/base.html' %}
+{% load static %}
+
+{% block title %}Summary - Expenses Tracker{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Expense Summary</h1>
+    <a href="{% url 'expense_list' %}" class="btn btn-secondary">View All Expenses</a>
+</div>
+
+<div class="summary-grid">
+    <div class="summary-card primary">
+        <h3>Current Month</h3>
+        <p class="amount">${{ current_month_total|floatformat:2 }}</p>
+        <p class="count">{{ current_month_expenses_count }} expenses</p>
+    </div>
+    
+    <div class="summary-card">
+        <h3>Last Month</h3>
+        <p class="amount">${{ last_month_total|floatformat:2 }}</p>
+        <p class="count">{{ last_month_expenses_count }} expenses</p>
+    </div>
+    
+    <div class="summary-card">
+        <h3>Current Year</h3>
+        <p class="amount">${{ current_year_total|floatformat:2 }}</p>
+    </div>
+</div>
+
+{% if category_totals %}
+<div class="section">
+    <h2>Current Month by Category</h2>
+    <div class="category-summary">
+        <table class="expense-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in category_totals %}
+                <tr>
+                    <td>{{ item.category__name }}</td>
+                    <td class="amount">${{ item.total|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="section">
+    <h2>Last 6 Months</h2>
+    <div class="monthly-summary">
+        <table class="expense-table">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Total Amount</th>
+                    <th>Number of Expenses</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for month in monthly_totals %}
+                <tr>
+                    <td>{{ month.month }}</td>
+                    <td class="amount">${{ month.total|floatformat:2 }}</td>
+                    <td>{{ month.count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
